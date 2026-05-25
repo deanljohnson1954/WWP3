@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LTCCPAS.com — Format B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0c447c;--navy-mid:#185fa5;--navy-lt:#b5d4f4;--navy-pale:#e6f1fb;
+  --gold:#ba7517;--gold-mid:#ef9f27;--gold-lt:#fac775;--gold-pale:#faeeda;
+  --teal:#0f6e56;--teal-lt:#9fe1cb;--teal-pale:#e1f5ee;
+  --coral:#993c1d;--coral-pale:#faece7;
+  --slate:#1e3a5f;--body:#334155;--muted:#64748b;--light:#94a3b8;
+  --border:#b5d4f4;--border-lt:#dbeafe;--bg:#f0f5fb;--white:#ffffff;
+  --sidebar:260px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--body);line-height:1.6;display:flex;flex-direction:column;min-height:100vh}
+
+/* TOP HEADER STRIP */
+.top-header{background:var(--navy);border-bottom:3px solid var(--gold);padding:0 2rem;display:flex;align-items:stretch;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(12,68,124,.2)}
+.th-brand{display:flex;align-items:center;gap:12px;padding:.9rem 0}
+.th-badge{width:40px;height:40px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.th-badge svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6}
+.th-name{font-family:'Lora',serif;font-size:1.35rem;font-weight:700;color:#fff;line-height:1}
+.th-sub{font-size:.65rem;color:var(--navy-lt);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.th-nav{display:flex;align-items:stretch}
+.th-nav a{display:flex;align-items:center;padding:0 .85rem;font-size:.78rem;font-weight:500;color:var(--navy-lt);text-decoration:none;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.th-nav a:hover{color:#fff;border-bottom-color:var(--gold-lt)}
+.th-contact{display:flex;align-items:center;margin-left:.5rem}
+.th-contact a{background:var(--gold);color:#fff;padding:.4rem 1.1rem;border-radius:20px;font-size:.76rem;font-weight:700;text-decoration:none;letter-spacing:.04em;transition:background .15s}
+.th-contact a:hover{background:#854f0b}
+
+/* LAYOUT */
+.page-body{display:flex;flex:1;max-width:1300px;margin:0 auto;width:100%;padding:2rem 1.5rem;gap:2rem;align-items:flex-start}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  position:sticky;top:80px;
+  background:var(--white);
+  border:1.5px solid var(--border-lt);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(12,68,124,.08);
+}
+.sb-section{border-bottom:1px solid var(--border-lt)}
+.sb-section:last-child{border-bottom:none}
+.sb-head{
+  padding:.7rem 1rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--bg);color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+  border-bottom:1px solid var(--border-lt);
+}
+.sb-head-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-navy{background:var(--navy-mid)}
+.dot-gold{background:var(--gold)}
+.dot-teal{background:var(--teal)}
+.dot-coral{background:var(--coral)}
+.sb-link{
+  display:flex;align-items:center;gap:8px;
+  padding:.6rem 1rem;
+  font-size:.82rem;color:var(--body);text-decoration:none;
+  transition:background .15s,color .15s;
+  border-left:3px solid transparent;
+}
+.sb-link:hover{background:var(--navy-pale);color:var(--navy);border-left-color:var(--navy-mid)}
+.sb-link.new-item::after{content:'NEW';font-size:.58rem;font-weight:700;letter-spacing:.07em;background:var(--gold-pale);color:var(--gold);padding:1px 5px;border-radius:8px;margin-left:auto}
+.sb-link svg{width:13px;height:13px;fill:none;stroke:var(--light);stroke-width:1.8;flex-shrink:0}
+.sb-link:hover svg{stroke:var(--navy-mid)}
+
+/* CONTENT AREA */
+.content{flex:1;min-width:0}
+
+/* HERO BANNER — compact horizontal */
+.hero-banner{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 45%,#0d7a5f 100%);
+  border-radius:20px;
+  padding:2.5rem 2rem;
+  margin-bottom:1.75rem;
+  position:relative;overflow:hidden;
+  border:2px solid rgba(181,212,244,.1);
+  box-shadow:0 6px 32px rgba(12,68,124,.18);
+}
+.hero-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 50%,rgba(186,117,23,.15) 0%,transparent 55%)}
+.hb-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hb-kicker{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-mid);margin-bottom:.6rem}
+.hb-title{font-family:'Lora',serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:.6rem}
+.hb-title em{font-style:italic;color:var(--gold-lt)}
+.hb-desc{font-size:.9rem;color:rgba(181,212,244,.85);line-height:1.6;margin-bottom:1.1rem;max-width:480px}
+.hb-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-g{background:var(--gold);color:#fff;padding:.55rem 1.4rem;border-radius:20px;font-size:.82rem;font-weight:700;text-decoration:none;transition:background .15s}
+.btn-g:hover{background:#854f0b}
+.btn-w{background:rgba(255,255,255,.12);color:#fff;padding:.55rem 1.4rem;border-radius:20px;font-size:.82rem;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.2);transition:background .15s}
+.btn-w:hover{background:rgba(255,255,255,.2)}
+.hb-stats{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.hbs{background:rgba(255,255,255,.08);border:1px solid rgba(181,212,244,.15);border-radius:12px;padding:.7rem 1rem;text-align:center;min-width:110px}
+.hbs-num{font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:var(--gold-lt);line-height:1}
+.hbs-lbl{font-size:.68rem;color:rgba(181,212,244,.65);margin-top:2px;line-height:1.3}
+
+/* SECTION LABEL */
+.sec-lbl{display:flex;align-items:center;gap:8px;margin:1.75rem 0 1rem}
+.sec-lbl:first-of-type{margin-top:0}
+.sec-lbl-bar{width:4px;height:18px;border-radius:2px;flex-shrink:0}
+.bar-navy{background:var(--navy-mid)}
+.bar-gold{background:var(--gold)}
+.bar-teal{background:var(--teal)}
+.bar-coral{background:var(--coral)}
+.sec-lbl h2{font-family:'Lora',serif;font-size:1rem;font-weight:700;color:var(--slate)}
+.sec-lbl-line{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent)}
+.sec-lbl-badge{font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:.06em;text-transform:uppercase}
+.badge-new{background:var(--gold-pale);color:var(--gold)}
+
+/* CARDS */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:.75rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:.75rem}
+
+.card{
+  background:var(--white);
+  border:1.5px solid var(--border-lt);
+  border-radius:12px;
+  padding:1.1rem 1rem;
+  text-decoration:none;
+  display:block;
+  transition:box-shadow .18s,transform .18s;
+  box-shadow:0 1px 4px rgba(12,68,124,.05);
+  position:relative;overflow:hidden;
+}
+.card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;opacity:0;transition:opacity .18s}
+.card:hover{box-shadow:0 6px 22px rgba(12,68,124,.11);transform:translateY(-2px)}
+.card:hover::after{opacity:1}
+.card.navy::after{background:linear-gradient(90deg,var(--navy),var(--navy-mid))}
+.card.gold::after{background:linear-gradient(90deg,var(--gold),var(--gold-mid))}
+.card.teal::after{background:linear-gradient(90deg,var(--teal),#1d9e75)}
+.card.coral::after{background:linear-gradient(90deg,var(--coral),#d85a30)}
+
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:.5rem}
+.c-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-icon svg{width:14px;height:14px;fill:none;stroke-width:1.9}
+.card.navy .c-icon{background:var(--navy-pale)} .card.navy .c-icon svg{stroke:var(--navy-mid)}
+.card.gold .c-icon{background:var(--gold-pale)} .card.gold .c-icon svg{stroke:var(--gold)}
+.card.teal .c-icon{background:var(--teal-pale)} .card.teal .c-icon svg{stroke:var(--teal)}
+.card.coral .c-icon{background:var(--coral-pale)}.card.coral .c-icon svg{stroke:var(--coral)}
+.card h3{font-size:.87rem;font-weight:700;color:var(--slate);line-height:1.3;flex:1}
+.card p{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:.25rem}
+.c-new{font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--gold-pale);color:var(--gold);padding:1px 6px;border-radius:8px;margin-left:auto;flex-shrink:0}
+
+/* FEATURED */
+.card-feat{
+  background:var(--navy);
+  border-radius:14px;
+  padding:1.4rem;
+  text-decoration:none;
+  display:flex;align-items:flex-start;gap:1rem;
+  box-shadow:0 4px 18px rgba(12,68,124,.14);
+  transition:box-shadow .18s,transform .18s;
+  margin-bottom:.75rem;
+  border:1.5px solid rgba(181,212,244,.1);
+}
+.card-feat:hover{box-shadow:0 8px 32px rgba(12,68,124,.2);transform:translateY(-2px)}
+.cf-i{width:44px;height:44px;background:rgba(186,117,23,.2);border:1px solid rgba(250,199,117,.3);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cf-i svg{width:22px;height:22px;fill:none;stroke:var(--gold-lt);stroke-width:1.6}
+.cf-new2{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:rgba(250,199,117,.18);color:var(--gold-lt);border:1px solid rgba(250,199,117,.25);padding:2px 7px;border-radius:8px;display:inline-block;margin-bottom:.3rem}
+.cf-t{font-family:'Lora',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.cf-d{font-size:.78rem;color:rgba(181,212,244,.8);line-height:1.55}
+
+/* FOOTER */
+.site-footer{background:var(--navy);border-top:4px solid var(--gold);padding:1.4rem 2rem}
+.footer-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:'Lora',serif;font-size:.95rem;color:#fff;font-weight:700}
+.footer-copy{font-size:.7rem;color:var(--navy-lt)}
+.footer-links{display:flex;gap:1.25rem}
+.footer-links a{font-size:.7rem;color:var(--navy-lt);text-decoration:none}
+.footer-links a:hover{color:var(--gold-lt)}
+
+@media(max-width:1024px){.sidebar{display:none}.page-body{padding:1.5rem 1rem}}
+@media(max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}.hb-inner{grid-template-columns:1fr}.hb-stats{flex-direction:row}.hb-title{font-size:1.5rem}.th-nav{display:none}}
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP HEADER -->
+<header class="top-header">
+  <div class="th-brand">
+    <div class="th-badge"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg></div>
+    <div><div class="th-name">LTCCPAS.com</div><div class="th-sub">Insurance Review Services &nbsp;·&nbsp; Withbert W. Payne, CPA</div></div>
+  </div>
+  <nav class="th-nav">
+    <a href="#">Education</a>
+    <a href="#">Products</a>
+    <a href="#">Funding</a>
+    <a href="#">Statistics</a>
+    <a href="#">Examples</a>
+    <a href="#">Blog</a>
+    <a href="#">About</a>
+  </nav>
+  <div class="th-contact"><a href="#">Schedule a Review</a></div>
+</header>
+
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-section">
+      <div class="sb-head"><span class="sb-head-dot dot-navy"></span>Claims</div>
+      <a href="What_Initiates_a_Long-Term_Care_Claim_.html" class="sb-link new-item"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m-6-8h6M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>What Initiates a Claim?</a>
+      <a href="LTC_Benefits.html" class="sb-link"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>LTC Benefits Covered</a>
+    </div>
+    <div class="sb-section">
+      <div class="sb-head"><span class="sb-head-dot dot-navy"></span>Education</div>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/></svg>What is LTC Insurance?</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>State Mandated LTC</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Fact vs Fiction</a>
+      <a href="LTC_Common_Ways_To_Pay.html" class="sb-link new-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Common Ways to Pay</a>
+    </div>
+    <div class="sb-section">
+      <div class="sb-head"><span class="sb-head-dot dot-gold"></span>Products</div>
+      <a href="LTC_Benefits.html" class="sb-link"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg>LTC with Death Benefit</a>
+      <a href="SelfInsure.html" class="sb-link"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>No Need to Self-Insure</a>
+      <a href="LTC_Customizable_Solutions.html" class="sb-link new-item"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/></svg>Customizable Solutions</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg>Life Insurance / Chronic Care</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8"/></svg>California LTC Tax</a>
+    </div>
+    <div class="sb-section">
+      <div class="sb-head"><span class="sb-head-dot dot-teal"></span>Funding</div>
+      <a href="LTC_Funding_Options.html" class="sb-link new-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Funding Options</a>
+      <a href="LTC_Common_Ways_To_Pay.html" class="sb-link new-item"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM12 8v8"/></svg>Ways to Pay</a>
+    </div>
+    <div class="sb-section">
+      <div class="sb-head"><span class="sb-head-dot dot-teal"></span>Statistics</div>
+      <a href="LTC_Key_Statistics.html" class="sb-link new-item"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>LTC Statistics</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Sample — Age 50</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Sample — Age 60</a>
+    </div>
+    <div class="sb-section">
+      <div class="sb-head"><span class="sb-head-dot dot-coral"></span>Resources</div>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>LTC Blog</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <a href="#" class="sb-link"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>About</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="hero-banner">
+      <div class="hb-inner">
+        <div>
+          <div class="hb-kicker">CPA-Credentialed &nbsp;·&nbsp; Independent &nbsp;·&nbsp; California</div>
+          <div class="hb-title">Your Long-Term Care Plan —<br><em>Reviewed, Optimized,</em> and Built to Last.</div>
+          <div class="hb-desc">A private nursing home room in California now costs over $10,500 per month. Most families aren't prepared. We are — and we'll make sure you are too.</div>
+          <div class="hb-btns">
+            <a href="#" class="btn-g">Get My LTC Plan Review</a>
+            <a href="#" class="btn-w">Already Have a Policy?</a>
+          </div>
+        </div>
+        <div class="hb-stats">
+          <div class="hbs"><div class="hbs-num">70%</div><div class="hbs-lbl">over-65s need LTC</div></div>
+          <div class="hbs"><div class="hbs-num">3.2 yrs</div><div class="hbs-lbl">avg claim duration</div></div>
+          <div class="hbs"><div class="hbs-num">$315K+</div><div class="hbs-lbl">3-year nursing home cost</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLAIMS -->
+    <div class="sec-lbl"><div class="sec-lbl-bar bar-navy"></div><h2>Claims &amp; Eligibility</h2><span class="sec-lbl-badge badge-new">New</span><div class="sec-lbl-line"></div></div>
+    <a href="What_Initiates_a_Long-Term_Care_Claim_.html" class="card-feat">
+      <div class="cf-i"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m-6-8h6M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg></div>
+      <div><span class="cf-new2">New — May 2026</span><div class="cf-t">What Initiates a Long-Term Care Claim?</div><div class="cf-d">The 2-of-6 ADL standard, cognitive impairment trigger, 90-day physician certification, elimination periods — everything you need to know about qualifying for benefits.</div></div>
+    </a>
+
+    <!-- EDUCATION -->
+    <div class="sec-lbl"><div class="sec-lbl-bar bar-navy"></div><h2>LTC Education</h2><div class="sec-lbl-line"></div></div>
+    <div class="grid-3">
+      <a href="#" class="card navy"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/></svg></div><h3>What is LTC Insurance?</h3></div><p>A comprehensive introduction — how it works, who needs it, and when to buy.</p></a>
+      <a href="#" class="card navy"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></div><h3>State Mandated LTC</h3></div><p>How state-level mandates shape LTC requirements for California employers and employees.</p></a>
+      <a href="#" class="card navy"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><h3>Fact vs. Fiction</h3></div><p>Clearing up the most common misconceptions about Medicare, self-insuring, and more.</p></a>
+      <a href="#" class="card navy"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><h3>NOW Is the Time</h3></div><p>Why early planning matters — age bands, health qualification, and the cost of waiting.</p></a>
+      <a href="LTC_Common_Ways_To_Pay.html" class="card navy"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Common Ways to Pay</h3><span class="c-new">New</span></div><p>Government, traditional LTCi, self-funding, and asset-based LTC — fully compared.</p></a>
+      <a href="#" class="card navy"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>How Much is Enough?</h3></div><p>Sizing coverage: daily benefit amounts, inflation riders, and benefit period selection.</p></a>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="sec-lbl"><div class="sec-lbl-bar bar-gold"></div><h2>Products &amp; Solutions</h2><div class="sec-lbl-line"></div></div>
+    <div class="grid-3">
+      <a href="LTC_Benefits.html" class="card gold"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg></div><h3>LTC with Guaranteed Death Benefit</h3></div><p>Hybrid policies — never "use it or lose it." Unused LTC passes as a death benefit.</p></a>
+      <a href="SelfInsure.html" class="card gold"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>No Need to Self-Insure</h3></div><p>Why even HNW clients benefit from LTC planning. Includes the SF $30K/mo case study.</p></a>
+      <a href="LTC_Customizable_Solutions.html" class="card gold"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><h3>Customizable Solutions</h3><span class="c-new">New</span></div><p>Eight flexible options — whole life, annuity-based, joint coverage, qualified dollars, and more.</p></a>
+      <a href="#" class="card gold"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><h3>Single Premium — Affluent Client</h3></div><p>One-time premium solutions leveraging existing assets with immediate coverage.</p></a>
+      <a href="#" class="card gold"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/></svg></div><h3>Life Insurance / Chronic Care</h3></div><p>Accelerated benefit riders — LTC funding without a traditional LTC policy.</p></a>
+      <a href="#" class="card gold"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h8M8 16h5"/></svg></div><h3>California LTC Tax</h3></div><p>CA deductions, state partnership program, and the upcoming public LTC mandate.</p></a>
+    </div>
+
+    <!-- FUNDING -->
+    <div class="sec-lbl"><div class="sec-lbl-bar bar-teal"></div><h2>Funding Options</h2><span class="sec-lbl-badge badge-new">New</span><div class="sec-lbl-line"></div></div>
+    <div class="grid-2">
+      <a href="LTC_Funding_Options.html" class="card teal"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Funding Options Overview</h3><span class="c-new">New</span></div><p>Premium sources, AOB duration options, COB Rider, elimination periods, and international facility coverage.</p></a>
+      <a href="LTC_Common_Ways_To_Pay.html" class="card teal"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM12 8v8M8 12h8"/></svg></div><h3>Common Ways to Pay</h3><span class="c-new">New</span></div><p>Government programs vs. traditional LTCi vs. self-funding vs. asset-based LTC — side-by-side comparison table.</p></a>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="sec-lbl"><div class="sec-lbl-bar bar-teal"></div><h2>Statistics &amp; Case Studies</h2><div class="sec-lbl-line"></div></div>
+    <div class="grid-3">
+      <a href="LTC_Key_Statistics.html" class="card teal"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div><h3>LTC Statistics</h3><span class="c-new">New</span></div><p>National cost benchmarks, claim frequency, duration averages, and demographic trends.</p></a>
+      <a href="#" class="card teal"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><h3>Sample Illustration — Age 50</h3></div><p>Model LTC policy with premium projections, inflation options, and 20-year comparison.</p></a>
+      <a href="#" class="card teal"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><h3>Sample Illustration — Age 60</h3></div><p>Model LTC policy at age 60 — premium vs. benefit analysis for a healthy individual.</p></a>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="sec-lbl"><div class="sec-lbl-bar bar-coral"></div><h2>Resources &amp; About</h2><div class="sec-lbl-line"></div></div>
+    <div class="grid-3">
+      <a href="#" class="card coral"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>LTC Insurance Blog</h3></div><p>Expert commentary and planning insights from Withbert W. Payne, CPA.</p></a>
+      <a href="#" class="card coral"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><h3>LinkedIn Postings</h3></div><p>Short-form insights, policy updates, and industry news from our professional network.</p></a>
+      <a href="#" class="card coral"><div class="card-top"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><h3>Applications Checklist</h3></div><p>Step-by-step guide for completing LTC and life insurance applications without delays.</p></a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">LTCCPAS.com</div>
+    <div class="footer-copy">© 2026 Insurance Review Services · Withbert W. Payne, CPA, CGMA · CA License No. 0E90257 · San Ramon, CA</div>
+    <div class="footer-links"><a href="#">Privacy</a><a href="#">Legal</a><a href="#">Contact</a></div>
+  </div>
+</footer>
+<script>document.getElementById&&(document.createElement('span').id='td');</script>
+</body>
+</html>
